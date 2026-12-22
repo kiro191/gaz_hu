@@ -1,7 +1,12 @@
-<!-- ver4 -->
+<!-- ver5 -->
 <!DOCTYPE html>
 <!--
-  FÁJLNÉV: index_ver4.html  (GitHubra feltöltés előtt a "_ver4" törlendő -> index.html)
+  FÁJLNÉV: index_ver5.html  (GitHubra feltöltés előtt a "_ver5" törlendő -> index.html)
+  ver5 (2026-12-22):
+    - a szokatlan adat ⓘ dobozában minden szám után ott a mértékegység
+    - naponként külön sor: készletváltozás (GWh), be és ki (GWh/nap),
+      zárójelben a jelentett napi kapacitás (GWh/nap); angolul GWh/d, németül GWh/Tag
+    - a számítás, a szabályok és az adatok nem változtak
   ver4 (2026-12-22):
     - szokatlan adatok: halvány narancs sáv és ⓘ magyarázat (adat: anomaliak.json)
   ver3 (2026-12-22):
@@ -494,7 +499,9 @@ const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
 function anVisible(key,labels){return labels.length?ANOM.esetek.filter(e=>e.sorozat===key&&e.ig>=labels[0]&&e.tol<=labels[labels.length-1]):[]}
 function anBox(x,e){
   const t=AN[LANG], n=v=>v==null?"–":new Intl.NumberFormat(loc()).format(v), sign=v=>v>0?"+"+n(v):n(v);
-  const days=e.napok.slice(0,4).map(d=>`<li><b>${fmtDate(d.nap)}</b>: ${t.valt} ${sign(d.valtozas)} GWh; ${t.be} ${n(d.be)} (${t.kap} ${n(d.kap_be)}), ${t.ki} ${n(d.ki)} (${t.kap} ${n(d.kap_ki)}) GWh</li>`).join("")+(e.napok.length>4?`<li>+ ${e.napok.length-4} ${t.more}</li>`:"");
+  // ver5: egy nap adatai külön sorokban, minden szám után mértékegységgel
+  const u={hu:"GWh/nap",en:"GWh/d",de:"GWh/Tag"}[LANG];
+  const days=e.napok.slice(0,4).map(d=>`<li><b>${fmtDate(d.nap)}</b><br>${t.valt}: ${sign(d.valtozas)} GWh<br>${t.be}: ${n(d.be)} ${u} (${t.kap}: ${n(d.kap_be)} ${u})<br>${t.ki}: ${n(d.ki)} ${u} (${t.kap}: ${n(d.kap_ki)} ${u})</li>`).join("")+(e.napok.length>4?`<li>+ ${e.napok.length-4} ${t.more}</li>`:"");
   return `<div class="an-box"><b>ⓘ ${t.title}: ${anRange(e)}</b><p>${e.szabaly.map(s=>t[s]).join(" ")}</p><ul>${days}</ul>${e.kezi&&e.kezi[LANG]?`<p><i>${esc(e.kezi[LANG])}</i></p>`:(e.szabaly.join()==="becsult"?"":`<p><i>${t.none}</i></p>`)}<small>${t.checked}: ${esc(ANOM.ellenorizve)}</small><button class="an-btn" data-an-close="${x}">${t.close}</button></div>`;
 }
 function anShow(key){
