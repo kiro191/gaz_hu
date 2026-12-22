@@ -1,7 +1,9 @@
-<!-- ver3 -->
+<!-- ver4 -->
 <!DOCTYPE html>
 <!--
-  FÁJLNÉV: index_ver3.html  (GitHubra feltöltés előtt a "_ver3" törlendő -> index.html)
+  FÁJLNÉV: index_ver4.html  (GitHubra feltöltés előtt a "_ver4" törlendő -> index.html)
+  ver4 (2026-12-22):
+    - szokatlan adatok: halvány narancs sáv és ⓘ magyarázat (adat: anomaliak.json)
   ver3 (2026-12-22):
     - a fűtési szezon listája a legutolsó adathoz igazodik, alapból a futó szezon látszik
   ver2 (2026-12-22):
@@ -26,6 +28,7 @@
     const FAC          a három sorozat (név, szín, leírás)
     filtered()         a választott időszak kivágása
     fillSeasons()      a fűtési szezonok listája
+    anPlugin, anBox    narancs sáv és ⓘ magyarázat
     render()           összesítő kártyák és grafikonok kirajzolása
     applyLang()        nyelvváltás
     fetch("gas_data.json")   a friss adat betöltése (a kód végén)
@@ -67,7 +70,7 @@ h2.sec{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(-
 .panel-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:0 8px}
 .panel h2{font-size:1.6rem;margin:0}
 .panel p{margin:4px 0;color:var(--muted);font-size:.9rem}
-canvas{width:100%!important;height:280px!important;cursor:default;touch-action:none;user-select:none;-webkit-user-select:none}
+.chartbox{position:relative;height:280px}canvas{width:100%!important;height:280px!important;cursor:default;touch-action:none;user-select:none;-webkit-user-select:none}
 @media(max-width:640px){.wrap{padding:12px 10px 40px}h1{font-size:2.1rem}.controls{grid-template-columns:1fr!important;padding:14px}.card .big{font-size:1.9rem}.btn{padding:12px 16px;font-size:1rem}.field{padding:12px}.check{padding:14px}.panel{padding:12px 8px 8px}.panel h2{font-size:1.3rem}.zoom-btn{padding:14px 20px;font-size:1.05rem;flex:1}.hover-read{font-size:1.05rem}.summary{grid-template-columns:1fr 1fr!important}}
 .hover-read{margin:6px 8px 2px;padding:9px 12px;border-radius:10px;background:#17211e;color:#fff;font-weight:700;font-size:1.02rem;min-height:2.6em}
 .hover-read span{color:#ffe9a8}
@@ -106,6 +109,11 @@ canvas.pagezoom{touch-action:none !important;cursor:default}
 .langbar button{border:1px solid #17211e;background:#fff;color:#17211e;border-radius:999px;padding:9px 14px;font-weight:800;font-size:.95rem;cursor:pointer}
 .langbar button.on{background:#17211e;color:#fff}
 .toolbar{flex-wrap:wrap!important}
+.an-row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.an-btn{border:1px solid #d9822b;background:#fdebd3;color:#6b3a06;border-radius:999px;padding:8px 12px;font-weight:700;font-size:.9rem;cursor:pointer}
+.an-box{background:#fdebd3;border:1px solid #d9822b;border-radius:12px;padding:10px 12px;margin:6px 0 10px;color:#3d2503;line-height:1.4}
+.an-box ul{padding-left:18px;margin:6px 0}
+.an-box small{display:block;margin-bottom:8px}
 </style></head><body><div class="wrap">
 <header><div><div class="eyebrow" data-i18n="eyebrow">Gáztárolás · Magyarország</div><h1><span data-i18n="title">Magyar gáztárolók – töltöttség</span><span data-i18n="mobile"> (mobil)</span></h1></div>
 <div style="text-align:right"><div style="font-size:.75rem;font-weight:800;text-transform:uppercase;color:var(--muted)" data-i18n="latest">Legutolsó adat</div><div id="lastDate" style="font-size:1.5rem;font-weight:800"></div></div></header>
@@ -313,7 +321,7 @@ function render(){
    const vals=f.map(r=>r[key]); const min=Math.min(...vals), max=Math.max(...vals);
    const unit=metric==="twh"?"TWh":"%";
    const id="chart-"+x.key;
-   wrap.innerHTML+=`<section class="panel"><div class="panel-head"><div><h2><span class="dot" style="background:${x.color}"></span> ${x.title}</h2><p>${x.sub}</p></div><div style="text-align:right"><b>${tr("minmax")}</b><b>${fmt(min)} – ${fmt(max)} ${unit}</b></div></div><div class="hover-read" id="hover-${x.key}">${tr("hover")}</div><canvas id="${id}"></canvas><div class="zoom-row"><button class="zoom-btn" data-zoom-in="${x.key}">${tr("zin")}</button><button class="zoom-btn ghost" data-zoom-out="${x.key}">${tr("zout")}</button><button class="zoom-btn ghost" data-zoom-reset="${x.key}">${tr("zreset")}</button></div><div class="zoom-hint">${tr("zhint")}</div></section>`;
+   wrap.innerHTML+=`<section class="panel"><div class="panel-head"><div><h2><span class="dot" style="background:${x.color}"></span> ${x.title}</h2><p>${x.sub}</p></div><div style="text-align:right"><b>${tr("minmax")}</b><b>${fmt(min)} – ${fmt(max)} ${unit}</b></div></div><div class="hover-read" id="hover-${x.key}">${tr("hover")}</div><div class="chartbox"><canvas id="${id}"></canvas></div><div class="zoom-row"><button class="zoom-btn" data-zoom-in="${x.key}">${tr("zin")}</button><button class="zoom-btn ghost" data-zoom-out="${x.key}">${tr("zout")}</button><button class="zoom-btn ghost" data-zoom-reset="${x.key}">${tr("zreset")}</button></div><div class="zoom-hint">${tr("zhint")}</div></section>`;
  });
  // draw charts after DOM
  shown.forEach(x=>{
@@ -323,6 +331,7 @@ function render(){
    const ctx=document.getElementById("chart-"+x.key);
    const ch = new Chart(ctx,{type:"line",data:{labels:rows.map(r=>r.date),datasets:[{data:rows.map(r=>r.value),borderColor:x.color,borderWidth:2.2,pointRadius:0,pointHitRadius:30,pointHoverRadius:6,pointHoverBackgroundColor:x.color,tension:.25}]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:"index",intersect:false},onHover:(e,el)=>{const box=document.getElementById("hover-"+x.key); if(!box) return; if(el && el.length){const idx=el[0].index; const d=rows[idx]; box.innerHTML = fmtDate(d.date) + " — <span>" + fmt(d.value) + " " + (metric==="twh"?"TWh":"%") + "</span>";}},plugins:{legend:{display:false},tooltip:{enabled:true,mode:"index",intersect:false,backgroundColor:"#17211e",titleColor:"#fff",bodyColor:"#fff",padding:10,displayColors:false,callbacks:{title:(it)=>fmtDate(it[0].label),label:(it)=>`${fmt(it.parsed.y)} ${metric==="twh"?"TWh":"%"}`}},zoom:{pan:{enabled:true,mode:"x"},zoom:{wheel:{enabled:true,speed:0.12},pinch:{enabled:true},mode:"x"}}},scales:{x:{ticks:{maxTicksLimit:10,callback:function(v){const s=this.getLabelForValue(v); const [y,m,d]=s.split("-"); return new Intl.DateTimeFormat(loc(),{month:"short",day:"numeric",timeZone:"UTC"}).format(new Date(Date.UTC(+y,+m-1,+d)))}}},y:{ticks:{callback:v=>fmt(v, metric==="twh"?1:0)}}}}}); charts[x.key]=ch;
  });
+ anButtons();
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-zoom-reset],[data-zoom-in],[data-zoom-out]"); if(!b) return; const key=b.dataset.zoomReset||b.dataset.zoomIn||b.dataset.zoomOut; const c=charts[key]; if(!c) return; if(b.dataset.zoomReset){ c.resetZoom(); if(c.canvas) c.canvas.classList.remove('zoomed'); } else { if(c.canvas) c.canvas.classList.add('zoomed'); if(b.dataset.zoomIn) c.zoom(1.4); else c.zoom(0.7); }});
 
@@ -472,6 +481,63 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-zoom-reset
   // Ha visszakapcsolod BE-re, az oldal-nagyítás maradjon meg, ne ugorjon vissza
 })();
 
+// SZOKATLAN ADATOK JELÖLÉSE (ver4)
+// Az anomaliak.json fájlt a program minden adatleolvasás után újraírja (anomalia.R).
+let ANOM={ellenorizve:"",esetek:[]}, anOpen={};
+const AN={
+ hu:{title:"Szokatlan adat",kapacitas:"A be- vagy kitárolás jóval nagyobb a jelentett napi kapacitásnál.",merleg:"A készlet változása nem egyezik a be- és kitárolás különbségével.",kiugras:"A készlet egy napra kiugrott, majd visszaállt.",becsult:"A GIE ezt az adatot becsültnek (E) jelöli, még nem megerősített.",more:"további nap",osszeg:"Magyarország értéke nem egyezik a HGS és a HEXUM összegével.",toltottseg:"A töltöttség a lehetséges tartományon (0–105%) kívül van.",valt:"készletváltozás",be:"be",ki:"ki",kap:"kapacitás",none:"Az ok nincs kivizsgálva.",checked:"Utolsó vizsgálat",found:"Észlelve",close:"Bezárás"},
+ en:{title:"Unusual data",kapacitas:"Injection or withdrawal is far above the reported daily capacity.",merleg:"The stock change does not match injection minus withdrawal.",kiugras:"Stock jumped for one day and then returned.",becsult:"GIE marks this data as estimated (E), not yet confirmed.",more:"more days",osszeg:"The Hungary value does not equal HGS plus HEXUM.",toltottseg:"The fill level is outside the plausible range (0–105%).",valt:"stock change",be:"in",ki:"out",kap:"capacity",none:"The cause has not been investigated.",checked:"Last check",found:"Detected",close:"Close"},
+ de:{title:"Auffällige Daten",kapacitas:"Ein- oder Ausspeicherung liegt weit über der gemeldeten Tageskapazität.",merleg:"Die Bestandsänderung passt nicht zu Ein- minus Ausspeicherung.",kiugras:"Der Bestand sprang für einen Tag und kehrte dann zurück.",becsult:"GIE kennzeichnet diese Daten als Schätzwert (E), noch nicht bestätigt.",more:"weitere Tage",osszeg:"Der Wert für Ungarn entspricht nicht der Summe aus HGS und HEXUM.",toltottseg:"Der Füllstand liegt außerhalb des plausiblen Bereichs (0–105%).",valt:"Bestandsänderung",be:"ein",ki:"aus",kap:"Kapazität",none:"Die Ursache wurde nicht untersucht.",checked:"Letzte Prüfung",found:"Erkannt",close:"Schließen"}};
+const anRange=e=>e.tol===e.ig?fmtDate(e.tol):fmtDate(e.tol)+" – "+fmtDate(e.ig);
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+// azok az esetek, amelyek a grafikon adott időszakába esnek
+function anVisible(key,labels){return labels.length?ANOM.esetek.filter(e=>e.sorozat===key&&e.ig>=labels[0]&&e.tol<=labels[labels.length-1]):[]}
+function anBox(x,e){
+  const t=AN[LANG], n=v=>v==null?"–":new Intl.NumberFormat(loc()).format(v), sign=v=>v>0?"+"+n(v):n(v);
+  const days=e.napok.slice(0,4).map(d=>`<li><b>${fmtDate(d.nap)}</b>: ${t.valt} ${sign(d.valtozas)} GWh; ${t.be} ${n(d.be)} (${t.kap} ${n(d.kap_be)}), ${t.ki} ${n(d.ki)} (${t.kap} ${n(d.kap_ki)}) GWh</li>`).join("")+(e.napok.length>4?`<li>+ ${e.napok.length-4} ${t.more}</li>`:"");
+  return `<div class="an-box"><b>ⓘ ${t.title}: ${anRange(e)}</b><p>${e.szabaly.map(s=>t[s]).join(" ")}</p><ul>${days}</ul>${e.kezi&&e.kezi[LANG]?`<p><i>${esc(e.kezi[LANG])}</i></p>`:(e.szabaly.join()==="becsult"?"":`<p><i>${t.none}</i></p>`)}<small>${t.checked}: ${esc(ANOM.ellenorizve)}</small><button class="an-btn" data-an-close="${x}">${t.close}</button></div>`;
+}
+function anShow(key){
+  const box=document.getElementById("an-box-"+key); if(!box) return;
+  const e=ANOM.esetek.find(e=>e.sorozat===key&&e.tol===anOpen[key]);
+  box.innerHTML=e?anBox(key,e):"";
+}
+// halvány narancs függőleges sáv + ⓘ a grafikonon
+const anPlugin={id:"anom",
+  beforeDatasetsDraw(ch){
+    const key=ch.canvas.id.replace("chart-",""), L=ch.data.labels, {ctx,chartArea:a,scales:{x}}=ch;
+    const pos=d=>{let i=L.findIndex(l=>l>=d); if(i<0) i=L.length-1; return x.getPixelForValue(L[i]===d||i===0?i:i-0.5)};
+    ch.$anom=[];
+    ctx.save(); ctx.beginPath(); ctx.rect(a.left,a.top,a.right-a.left,a.bottom-a.top); ctx.clip();
+    anVisible(key,L).forEach(e=>{
+      let l=pos(e.tol), r=pos(e.ig); const w=L.length>400?Math.max(r-l,3):Math.max(r-l+14,14), m=(l+r)/2;
+      ctx.fillStyle="rgba(240,150,60,.28)"; ctx.fillRect(m-w/2,a.top,w,a.bottom-a.top);
+      if(m>=a.left&&m<=a.right&&!ch.$anom.some(p=>Math.abs(p.x-m)<20)){const cx=Math.min(Math.max(m,a.left+10),a.right-10), cy=a.top+11;
+        ctx.fillStyle="#b5610f"; ctx.beginPath(); ctx.arc(cx,cy,9,0,7); ctx.fill();
+        ctx.fillStyle="#fff"; ctx.font="bold 13px serif"; ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.fillText("i",cx,cy+1);
+        ch.$anom.push({x:cx,y:cy,tol:e.tol});}
+    });
+    ctx.restore();
+  }};
+Chart.register(anPlugin);
+// koppintás a grafikon ⓘ jelére, a grafikon alatti gombra vagy a Bezárás gombra
+document.addEventListener("click",ev=>{
+  const c=ev.target.closest("[data-an-close]"); if(c){delete anOpen[c.dataset.anClose]; anShow(c.dataset.anClose); return;}
+  const b=ev.target.closest("[data-an]"); if(b){const k=b.dataset.an; anOpen[k]=anOpen[k]===b.dataset.tol?null:b.dataset.tol; anShow(k); return;}
+  const cv=ev.target.closest("canvas"); if(!cv) return; const ch=Chart.getChart(cv); if(!ch||!ch.$anom) return;
+  const r=cv.getBoundingClientRect(), px=(ev.clientX-r.left)*ch.width/r.width, py=(ev.clientY-r.top)*ch.height/r.height;
+  const hit=ch.$anom.find(p=>Math.hypot(p.x-px,p.y-py)<22); if(hit){const k=cv.id.replace("chart-",""); anOpen[k]=hit.tol; anShow(k);}
+});
+// a grafikonok alá gombok (hosszú időszakon legfeljebb a 6 legfrissebb eset)
+function anButtons(){
+  Object.keys(charts).forEach(key=>{
+    const cv=document.getElementById("chart-"+key), ch=cv&&Chart.getChart(cv); if(!ch) return;
+    const list=anVisible(key,ch.data.labels).slice(-6).reverse();
+    cv.parentElement.insertAdjacentHTML("afterend",`<div class="an-row">${list.map(e=>`<button class="an-btn" data-an="${key}" data-tol="${e.tol}">ⓘ ${anRange(e)}</button>`).join("")}</div><div id="an-box-${key}"></div>`);
+    anShow(key);
+  });
+}
+function loadAnom(){fetch("anomaliak.json",{cache:"no-store"}).then(r=>{if(!r.ok) throw 0; return r.json();}).then(j=>{if(j&&Array.isArray(j.esetek)){ANOM=j; render();}}).catch(()=>{});}
 // controls
 const RANGES=[["1w","r1w"],["1m","r1m"],["3m","r3m"],["6m","r6m"],["season","season"],["all","rall"],["custom","rcustom"]];
 const rb=document.getElementById("ranges");
@@ -510,6 +576,7 @@ document.querySelectorAll(".langbar button").forEach(b=>b.onclick=()=>{
   applyLang(); render();
 });
 applyLang();
+loadAnom();
 // Try fresh gas_data.json next to HTML (for future runs)
 fetch("gas_data.json").then(r=>{if(!r.ok) throw 0; return r.json();}).then(j=>{if(Array.isArray(j)&&j.length){DATA=j; fillSeasons(); render();}}).catch(()=>{});
 render();
