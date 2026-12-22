@@ -1,7 +1,9 @@
-<!-- ver2 -->
+<!-- ver3 -->
 <!DOCTYPE html>
 <!--
-  FÁJLNÉV: index_ver2.html  (GitHubra feltöltés előtt a "_ver2" törlendő -> index.html)
+  FÁJLNÉV: index_ver3.html  (GitHubra feltöltés előtt a "_ver3" törlendő -> index.html)
+  ver3 (2026-12-22):
+    - a fűtési szezon listája a legutolsó adathoz igazodik, alapból a futó szezon látszik
   ver2 (2026-12-22):
     - magyar / angol / német nyelv, átkapcsoló gombokkal (HU, EN, DE)
     - közvetlen cím: ?lang=en vagy ?lang=de (a választást a böngésző megjegyzi)
@@ -23,12 +25,13 @@
     const I18N         minden felirat magyarul, angolul, németül
     const FAC          a három sorozat (név, szín, leírás)
     filtered()         a választott időszak kivágása
+    fillSeasons()      a fűtési szezonok listája
     render()           összesítő kártyák és grafikonok kirajzolása
     applyLang()        nyelvváltás
     fetch("gas_data.json")   a friss adat betöltése (a kód végén)
   MIT HOL MÓDOSÍTS?
     Felirat átírása: az I18N táblában, mindhárom nyelvnél.
-    Új fűtési szezon a listában: a "for(let y=2011;y<=..." sorban az évszám.
+    A fűtési szezonok listája magától bővül (fillSeasons), nem kell átírni.
   KELL HOZZÁ: internet (a Chart.js grafikonrajzoló a cdn.jsdelivr.net-ről jön).
 -->
 <html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -275,7 +278,7 @@ const FAC=[
   {key:"Hungary",get title(){return tr("hu")},get sub(){return tr("husub")},color:"#0d6a5a"},
   {key:"HGS",title:"HGS",get sub(){return tr("hgssub")},color:"#b96a12"},
   {key:"HEXUM",title:"HEXUM",sub:"Szőreg-1",color:"#2b5da8"}];
-let metric="twh", range="1m", seasonStart=2025, customStart="", customEnd="";
+let metric="twh", range="1m", seasonStart=null, customStart="", customEnd="";
 const charts={};
 function fmt(n,d=2){return new Intl.NumberFormat(loc(),{minimumFractionDigits:d,maximumFractionDigits:d}).format(n)}
 function fmtDate(s){const [y,m,dd]=s.split("-").map(Number);return new Intl.DateTimeFormat(loc(),{year:"numeric",month:"short",day:"numeric",timeZone:"UTC"}).format(new Date(Date.UTC(y,m-1,dd)))}
@@ -473,7 +476,19 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-zoom-reset
 const RANGES=[["1w","r1w"],["1m","r1m"],["3m","r3m"],["6m","r6m"],["season","season"],["all","rall"],["custom","rcustom"]];
 const rb=document.getElementById("ranges");
 RANGES.forEach(([k,l])=>{const b=document.createElement("button"); b.className="btn"+(k===range?" on":""); b.textContent=tr(l); b.dataset.key=l; b.onclick=()=>{range=k; document.querySelectorAll("#ranges .btn").forEach(x=>x.classList.remove("on")); b.classList.add("on"); document.getElementById("seasonBox").style.display=k==="season"?"block":"none"; document.getElementById("customBox").style.display=k==="custom"?"block":"none"; render();}; rb.appendChild(b);});
-const sel=document.getElementById("seasonSel"); for(let y=2011;y<=2025;y++){const o=document.createElement("option"); o.value=y; o.textContent=`${y}/${String((y+1)%100).padStart(2,"0")}`; if(y===2025)o.selected=true; sel.appendChild(o);} sel.onchange=()=>{seasonStart=+sel.value; render();};
+// FŰTÉSI SZEZONOK LISTÁJA: 2011/12-től a legutolsó adathoz tartozó szezonig.
+// Október-decemberben az adott évben, januártól szeptemberig az előző évben kezdődött szezon a legutolsó.
+const sel=document.getElementById("seasonSel");
+let seasonChosen=false;   // igaz, ha te választottál a listából
+function fillSeasons(){
+  const [y,m]=DATA[DATA.length-1].date.split("-").map(Number);
+  const last=m>=10?y:y-1;
+  if(!seasonChosen) seasonStart=last;
+  sel.innerHTML="";
+  for(let i=2011;i<=last;i++){const o=document.createElement("option"); o.value=i; o.textContent=`${i}/${String((i+1)%100).padStart(2,"0")}`; if(i===seasonStart)o.selected=true; sel.appendChild(o);}
+}
+sel.onchange=()=>{seasonChosen=true; seasonStart=+sel.value; render();};
+fillSeasons();
 document.getElementById("m-twh").onclick=()=>{metric="twh"; document.getElementById("m-twh").classList.add("on"); document.getElementById("m-pct").classList.remove("on"); render();};
 document.getElementById("m-pct").onclick=()=>{metric="pct"; document.getElementById("m-pct").classList.add("on"); document.getElementById("m-twh").classList.remove("on"); render();};
 ["Hungary","HGS","HEXUM"].forEach(k=>document.getElementById("c-"+k).onchange=render);
@@ -496,6 +511,6 @@ document.querySelectorAll(".langbar button").forEach(b=>b.onclick=()=>{
 });
 applyLang();
 // Try fresh gas_data.json next to HTML (for future runs)
-fetch("gas_data.json").then(r=>{if(!r.ok) throw 0; return r.json();}).then(j=>{if(Array.isArray(j)&&j.length){DATA=j; render();}}).catch(()=>{});
+fetch("gas_data.json").then(r=>{if(!r.ok) throw 0; return r.json();}).then(j=>{if(Array.isArray(j)&&j.length){DATA=j; fillSeasons(); render();}}).catch(()=>{});
 render();
 </script></body></html>
