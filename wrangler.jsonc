@@ -1,0 +1,9 @@
+// wrangler.jsonc - a Cloudflare beallitasa (gaz_hu repo)
+// Mit csinal: a repo gyokerebol egyszeru (statikus) weblapot tesz ki "gaz-hu" neven.
+// A "name" legyen azonos a Cloudflare-ben megadott projektnevvel.
+// A kihagyando fajlokat a .assetsignore sorolja fel.
+{
+  "name": "gaz-hu",
+  "compatibility_date": "2026-12-22",
+  "assets": { "directory": "./" }
+}
