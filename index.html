@@ -1,7 +1,9 @@
-<!-- ver6 -->
+<!-- ver7 -->
 <!DOCTYPE html>
 <!--
-  FÁJLNÉV: index_ver6.html  (GitHubra feltöltés előtt a "_ver6" törlendő -> index.html)
+  FÁJLNÉV: index_ver7.html  (GitHubra feltöltés előtt a "_ver7" törlendő -> index.html)
+  ver7 (2026-12-24):
+    - látogatószámláló (Cloudflare Web Analytics) az oldal végén
   ver6 (2026-12-22):
     - helyesírás: „Grafikonnagyítás” egybe; németül „Taste” helyett „Schaltfläche”
   ver5 (2026-12-22):
@@ -589,4 +591,14 @@ loadAnom();
 // Try fresh gas_data.json next to HTML (for future runs)
 fetch("gas_data.json").then(r=>{if(!r.ok) throw 0; return r.json();}).then(j=>{if(Array.isArray(j)&&j.length){DATA=j; fillSeasons(); render();}}).catch(()=>{});
 render();
-</script></body></html>
+</script>
+<!-- LÁTOGATÓSZÁMLÁLÓ: Cloudflare Web Analytics (süti nélkül).
+     A számok csak a Cloudflare fiókban látszanak: Web Analytics menü.
+     A "token" nem titkos kulcs, csak az oldal azonosítója.
+     Kikapcsolás: ezt a megjegyzést és az alatta levő script sort törölni. -->
+<script
+  type="module"
+  src="https://static.cloudflareinsights.com/beacon.min.js"
+  data-cf-beacon='{"token": "965f985e0b994faba5c243c4eed5e164"}'
+></script>
+</body></html>
