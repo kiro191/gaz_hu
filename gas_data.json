@@ -69989,10 +69989,10 @@
     "twh_HEXUM": 17.2487,
     "cap_HEXUM": 20.4824,
     "pct_HGS": 50.4,
-    "twh_HGS": 23.9858,
+    "twh_HGS": 23.9857,
     "cap_HGS": 47.5943,
     "pct_Hungary": 60.57,
-    "twh_Hungary": 41.2345,
+    "twh_Hungary": 41.2344,
     "cap_Hungary": 68.0767
   },
   {
@@ -70001,10 +70001,10 @@
     "twh_HEXUM": 17.2007,
     "cap_HEXUM": 20.4824,
     "pct_HGS": 50.4,
-    "twh_HGS": 23.9859,
+    "twh_HGS": 23.9858,
     "cap_HGS": 47.5943,
     "pct_Hungary": 60.5,
-    "twh_Hungary": 41.1866,
+    "twh_Hungary": 41.1865,
     "cap_Hungary": 68.0767
   },
   {
@@ -70013,7 +70013,7 @@
     "twh_HEXUM": 17.1883,
     "cap_HEXUM": 20.4824,
     "pct_HGS": 50.4,
-    "twh_HGS": 23.986,
+    "twh_HGS": 23.9859,
     "cap_HGS": 47.5943,
     "pct_Hungary": 60.48,
     "twh_Hungary": 41.1743,
@@ -70028,7 +70028,19 @@
     "twh_HGS": 23.9861,
     "cap_HGS": 47.5943,
     "pct_Hungary": 60.46,
-    "twh_Hungary": 41.1622,
+    "twh_Hungary": 41.1621,
+    "cap_Hungary": 68.0767
+  },
+  {
+    "date": "2026-12-24",
+    "pct_HEXUM": 83.81,
+    "twh_HEXUM": 17.1662,
+    "cap_HEXUM": 20.4824,
+    "pct_HGS": 50.4,
+    "twh_HGS": 23.9862,
+    "cap_HGS": 47.5943,
+    "pct_Hungary": 60.45,
+    "twh_Hungary": 41.1524,
     "cap_Hungary": 68.0767
   }
 ]
