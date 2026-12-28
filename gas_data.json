@@ -70064,7 +70064,19 @@
     "twh_HGS": 23.9864,
     "cap_HGS": 47.5943,
     "pct_Hungary": 60.45,
-    "twh_Hungary": 41.1503,
+    "twh_Hungary": 41.1504,
+    "cap_Hungary": 68.0767
+  },
+  {
+    "date": "2026-12-27",
+    "pct_HEXUM": 83.79,
+    "twh_HEXUM": 17.1626,
+    "cap_HEXUM": 20.4824,
+    "pct_HGS": 50.4,
+    "twh_HGS": 23.9866,
+    "cap_HGS": 47.5943,
+    "pct_Hungary": 60.45,
+    "twh_Hungary": 41.1492,
     "cap_Hungary": 68.0767
   }
 ]
