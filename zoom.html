@@ -1,7 +1,11 @@
-<!-- ver7 -->
+<!-- ver8 -->
 <!DOCTYPE html>
 <!--
-  FÁJLNÉV: zoom_ver7.html  (GitHubra feltöltés előtt a "_ver7" törlendő -> zoom.html)
+  FÁJLNÉV: zoom_ver8.html  (GitHubra feltöltés előtt a "_ver8" törlendő -> zoom.html)
+  ver8 (2026-12-29):
+    - függőleges tengely: a feliratok a beosztáshoz igazodó tizedest mutatnak (nem lesz többször ugyanaz a szám)
+    - szűk adatsávnál a tengely legalább 1 százalékpont (TWh nézetben 0,1 TWh) széles, hogy a lapos görbe lapos is legyen
+    - az adat, a számolás és a szabályok nem változtak
   ver7 (2026-12-24):
     - látogatószámláló (Cloudflare Web Analytics) az oldal végén
   ver6 (2026-12-22):
@@ -264,6 +268,22 @@ const FAC=[
 let metric="twh", range="1m", seasonStart=null, customStart="", customEnd="";
 const charts={};
 function fmt(n,d=2){return new Intl.NumberFormat(loc(),{minimumFractionDigits:d,maximumFractionDigits:d}).format(n)}
+// ver8: a függőleges tengely feliratai annyi tizedest mutatnak, amennyi a beosztások közti távolsághoz kell
+// (TWh nézetben legalább 1 tizedes, % nézetben legalább 0, mint eddig)
+function yTickFmt(v,i,ticks){
+  const s = ticks && ticks.length>1 ? Math.abs(ticks[1].value-ticks[0].value) : 1;
+  let d = s>=1 ? 0 : s>=0.1 ? 1 : s>=0.01 ? 2 : 3;
+  if(metric==="twh") d=Math.max(d,1);
+  return fmt(v,d);
+}
+// ver8: ha az adat szűk sávban mozog, a tengely legalább minSpan szélességű (az adat körül középen)
+function ySpan(vals,minSpan){
+  let mn=Infinity, mx=-Infinity;
+  for(const v of vals){ if(v!=null && isFinite(v)){ if(v<mn) mn=v; if(v>mx) mx=v; } }
+  if(!isFinite(mn) || mx-mn>=minSpan) return {};
+  const mid=(mn+mx)/2;
+  return {suggestedMin:mid-minSpan/2, suggestedMax:mid+minSpan/2};
+}
 function fmtDate(s){const [y,m,dd]=s.split("-").map(Number);return new Intl.DateTimeFormat(loc(),{year:"numeric",month:"short",day:"numeric",timeZone:"UTC"}).format(new Date(Date.UTC(y,m-1,dd)))}
 function addDays(s,days){const d=new Date(s+"T00:00:00Z");d.setUTCDate(d.getUTCDate()+days);return d.toISOString().slice(0,10)}
 function filtered(){
@@ -304,7 +324,7 @@ function render(){
    let rows=f.map(r=>({date:r.date,value:r[key]}));
    if(rows.length>1200){const step=Math.ceil(rows.length/1200); rows=rows.filter((_,i)=>i%step===0); if(rows[rows.length-1].date!==f[f.length-1].date) rows.push({date:f[f.length-1].date,value:f[f.length-1][key]});}
    const ctx=document.getElementById("chart-"+x.key);
-   const ch = new Chart(ctx,{type:"line",data:{labels:rows.map(r=>r.date),datasets:[{data:rows.map(r=>r.value),borderColor:x.color,borderWidth:2.2,pointRadius:0,pointHitRadius:30,pointHoverRadius:6,pointHoverBackgroundColor:x.color,tension:.25}]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:"index",intersect:false},onHover:(e,el)=>{const box=document.getElementById("hover-"+x.key); if(!box) return; if(el && el.length){const idx=el[0].index; const d=rows[idx]; box.innerHTML = fmtDate(d.date) + " — <span>" + fmt(d.value) + " " + (metric==="twh"?"TWh":"%") + "</span>";}},plugins:{legend:{display:false},tooltip:{enabled:true,mode:"index",intersect:false,backgroundColor:"#17211e",titleColor:"#fff",bodyColor:"#fff",padding:10,displayColors:false,callbacks:{title:(it)=>fmtDate(it[0].label),label:(it)=>`${fmt(it.parsed.y)} ${metric==="twh"?"TWh":"%"}`}},zoom:{pan:{enabled:true,mode:"x"},zoom:{wheel:{enabled:true,speed:0.12},pinch:{enabled:true},mode:"x"}}},scales:{x:{ticks:{maxTicksLimit:10,callback:function(v){const s=this.getLabelForValue(v); const [y,m,d]=s.split("-"); return new Intl.DateTimeFormat(loc(),{month:"short",day:"numeric",timeZone:"UTC"}).format(new Date(Date.UTC(+y,+m-1,+d)))}}},y:{ticks:{callback:v=>fmt(v, metric==="twh"?1:0)}}}}}); charts[x.key]=ch;
+   const ch = new Chart(ctx,{type:"line",data:{labels:rows.map(r=>r.date),datasets:[{data:rows.map(r=>r.value),borderColor:x.color,borderWidth:2.2,pointRadius:0,pointHitRadius:30,pointHoverRadius:6,pointHoverBackgroundColor:x.color,tension:.25}]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:"index",intersect:false},onHover:(e,el)=>{const box=document.getElementById("hover-"+x.key); if(!box) return; if(el && el.length){const idx=el[0].index; const d=rows[idx]; box.innerHTML = fmtDate(d.date) + " — <span>" + fmt(d.value) + " " + (metric==="twh"?"TWh":"%") + "</span>";}},plugins:{legend:{display:false},tooltip:{enabled:true,mode:"index",intersect:false,backgroundColor:"#17211e",titleColor:"#fff",bodyColor:"#fff",padding:10,displayColors:false,callbacks:{title:(it)=>fmtDate(it[0].label),label:(it)=>`${fmt(it.parsed.y)} ${metric==="twh"?"TWh":"%"}`}},zoom:{pan:{enabled:true,mode:"x"},zoom:{wheel:{enabled:true,speed:0.12},pinch:{enabled:true},mode:"x"}}},scales:{x:{ticks:{maxTicksLimit:10,callback:function(v){const s=this.getLabelForValue(v); const [y,m,d]=s.split("-"); return new Intl.DateTimeFormat(loc(),{month:"short",day:"numeric",timeZone:"UTC"}).format(new Date(Date.UTC(+y,+m-1,+d)))}}},y:Object.assign({ticks:{maxTicksLimit:6,callback:yTickFmt}}, ySpan(f.map(r=>r[key]), metric==="twh"?0.1:1))}}}); charts[x.key]=ch;
  });
  anButtons();
 }
