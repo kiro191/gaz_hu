@@ -1,7 +1,11 @@
-<!-- ver9 -->
+<!-- ver10 -->
 <!DOCTYPE html>
 <!--
-  FÁJLNÉV: zoom_ver9.html  (GitHubra feltöltés előtt a "_ver9" törlendő -> zoom.html)
+  FÁJLNÉV: zoom_ver10.html  (GitHubra feltöltés előtt a "_ver10" törlendő -> zoom.html)
+  ver10 (2026-12-30):
+    - a szokatlan-adat dobozban a "+ N további nap" sor kattintható: megnyitja az összes napot,
+      és egy "Kevesebb nap" gombbal vissza lehet zárni (a doboz bezárásakor újra az első 4 nap látszik)
+    - az adat, a számolás és a szabályok nem változtak
   ver9 (2026-12-30):
     - új szokatlan-adat ok: "ismetlodo" (több napon át azonos be- és kitárolás), három nyelven
     - az adat, a számolás és a többi szabály nem változott
@@ -359,7 +363,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-zoom-reset
 
 // SZOKATLAN ADATOK JELÖLÉSE (ver4)
 // Az anomaliak.json fájlt a program minden adatleolvasás után újraírja (anomalia.R).
-let ANOM={ellenorizve:"",esetek:[]}, anOpen={};
+let ANOM={ellenorizve:"",esetek:[]}, anOpen={}, anAll={};   // anAll: melyik sorozat dobozában látszik az összes nap
 const AN={
  hu:{title:"Szokatlan adat",kapacitas:"A be- vagy kitárolás jóval nagyobb a jelentett napi kapacitásnál.",merleg:"A készlet változása nem egyezik a be- és kitárolás különbségével.",kiugras:"A készlet egy napra kiugrott, majd visszaállt.",becsult:"A GIE ezt az adatot becsültnek (E) jelöli, még nem megerősített.",ismetlodo:"Több napon át azonos a be- és a kitárolás: ez ismétlődő érték lehet, nem napi mérés.",more:"további nap",osszeg:"Magyarország értéke nem egyezik a HGS és a HEXUM összegével.",toltottseg:"A töltöttség a lehetséges tartományon (0–105%) kívül van.",valt:"készletváltozás",be:"be",ki:"ki",kap:"kapacitás",none:"Az ok nincs kivizsgálva.",checked:"Utolsó vizsgálat",found:"Észlelve",close:"Bezárás"},
  en:{title:"Unusual data",kapacitas:"Injection or withdrawal is far above the reported daily capacity.",merleg:"The stock change does not match injection minus withdrawal.",kiugras:"Stock jumped for one day and then returned.",becsult:"GIE marks this data as estimated (E), not yet confirmed.",ismetlodo:"Injection and withdrawal are identical for several days in a row: this may be a repeated value rather than a daily measurement.",more:"more days",osszeg:"The Hungary value does not equal HGS plus HEXUM.",toltottseg:"The fill level is outside the plausible range (0–105%).",valt:"stock change",be:"in",ki:"out",kap:"capacity",none:"The cause has not been investigated.",checked:"Last check",found:"Detected",close:"Close"},
@@ -372,7 +376,8 @@ function anBox(x,e){
   const t=AN[LANG], n=v=>v==null?"–":new Intl.NumberFormat(loc()).format(v), sign=v=>v>0?"+"+n(v):n(v);
   // ver5: egy nap adatai külön sorokban, minden szám után mértékegységgel
   const u={hu:"GWh/nap",en:"GWh/d",de:"GWh/Tag"}[LANG];
-  const days=e.napok.slice(0,4).map(d=>`<li><b>${fmtDate(d.nap)}</b><br>${t.valt}: ${sign(d.valtozas)} GWh<br>${t.be}: ${n(d.be)} ${u} (${t.kap}: ${n(d.kap_be)} ${u})<br>${t.ki}: ${n(d.ki)} ${u} (${t.kap}: ${n(d.kap_ki)} ${u})</li>`).join("")+(e.napok.length>4?`<li>+ ${e.napok.length-4} ${t.more}</li>`:"");
+  const mind=!!anAll[x], mutat=mind?e.napok:e.napok.slice(0,4);
+  const days=mutat.map(d=>`<li><b>${fmtDate(d.nap)}</b><br>${t.valt}: ${sign(d.valtozas)} GWh<br>${t.be}: ${n(d.be)} ${u} (${t.kap}: ${n(d.kap_be)} ${u})<br>${t.ki}: ${n(d.ki)} ${u} (${t.kap}: ${n(d.kap_ki)} ${u})</li>`).join("")+(e.napok.length>4?`<li style="list-style:none;margin-left:-18px"><button class="an-btn" data-an-more="${x}">${mind?({hu:"Kevesebb nap",en:"Fewer days",de:"Weniger Tage"})[LANG]:`+ ${e.napok.length-4} ${t.more} ▾`}</button></li>`:"");
   return `<div class="an-box"><b>ⓘ ${t.title}: ${anRange(e)}</b><p>${e.szabaly.map(s=>t[s]).join(" ")}</p><ul>${days}</ul>${e.kezi&&e.kezi[LANG]?`<p><i>${esc(e.kezi[LANG])}</i></p>`:(e.szabaly.join()==="becsult"?"":`<p><i>${t.none}</i></p>`)}<small>${t.checked}: ${esc(ANOM.ellenorizve)}</small><button class="an-btn" data-an-close="${x}">${t.close}</button></div>`;
 }
 function anShow(key){
@@ -400,7 +405,8 @@ const anPlugin={id:"anom",
 Chart.register(anPlugin);
 // koppintás a grafikon ⓘ jelére, a grafikon alatti gombra vagy a Bezárás gombra
 document.addEventListener("click",ev=>{
-  const c=ev.target.closest("[data-an-close]"); if(c){delete anOpen[c.dataset.anClose]; anShow(c.dataset.anClose); return;}
+  const m=ev.target.closest("[data-an-more]"); if(m){const k=m.dataset.anMore; anAll[k]=!anAll[k]; anShow(k); return;}
+  const c=ev.target.closest("[data-an-close]"); if(c){delete anOpen[c.dataset.anClose]; delete anAll[c.dataset.anClose]; anShow(c.dataset.anClose); return;}
   const b=ev.target.closest("[data-an]"); if(b){const k=b.dataset.an; anOpen[k]=anOpen[k]===b.dataset.tol?null:b.dataset.tol; anShow(k); return;}
   const cv=ev.target.closest("canvas"); if(!cv) return; const ch=Chart.getChart(cv); if(!ch||!ch.$anom) return;
   const r=cv.getBoundingClientRect(), px=(ev.clientX-r.left)*ch.width/r.width, py=(ev.clientY-r.top)*ch.height/r.height;
