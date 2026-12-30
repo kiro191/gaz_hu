@@ -1,5 +1,5 @@
 {
-  "ellenorizve": "2026-12-30 12:27",
+  "ellenorizve": "2026-12-30 20:21",
   "esetek": [
     {
       "sorozat": "Hungary",
@@ -913,7 +913,7 @@
     {
       "sorozat": "Hungary",
       "tol": "2026-12-12",
-      "ig": "2026-12-28",
+      "ig": "2026-12-29",
       "szabaly": [
         "becsult"
       ],
@@ -1053,6 +1053,14 @@
           "valtozas": -2,
           "be": 22,
           "ki": 24,
+          "kap_be": 487,
+          "kap_ki": 820
+        },
+        {
+          "nap": "2026-12-29",
+          "valtozas": -1,
+          "be": 22,
+          "ki": 23,
           "kap_be": 487,
           "kap_ki": 820
         }
@@ -1366,7 +1374,7 @@
     {
       "sorozat": "HGS",
       "tol": "2026-12-12",
-      "ig": "2026-12-28",
+      "ig": "2026-12-29",
       "szabaly": [
         "becsult",
         "ismetlodo"
@@ -1504,6 +1512,14 @@
         },
         {
           "nap": "2026-12-28",
+          "valtozas": 0,
+          "be": 22,
+          "ki": 22,
+          "kap_be": 353,
+          "kap_ki": 557
+        },
+        {
+          "nap": "2026-12-29",
           "valtozas": 0,
           "be": 22,
           "ki": 22,
