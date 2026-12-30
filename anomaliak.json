@@ -1,5 +1,5 @@
 {
-  "ellenorizve": "2026-12-30 07:22",
+  "ellenorizve": "2026-12-30 12:27",
   "esetek": [
     {
       "sorozat": "Hungary",
@@ -16,6 +16,74 @@
           "valtozas": -117,
           "be": 191,
           "ki": 0,
+          "kap_be": 473,
+          "kap_ki": 836
+        }
+      ]
+    },
+    {
+      "sorozat": "Hungary",
+      "tol": "2015-04-11",
+      "ig": "2015-04-17",
+      "szabaly": [
+        "ismetlodo"
+      ],
+      "eszlelve": "2026-12-30",
+      "kezi": null,
+      "napok": [
+        {
+          "nap": "2015-04-11",
+          "valtozas": -13,
+          "be": 0,
+          "ki": 13,
+          "kap_be": 473,
+          "kap_ki": 836
+        },
+        {
+          "nap": "2015-04-12",
+          "valtozas": -13,
+          "be": 0,
+          "ki": 13,
+          "kap_be": 473,
+          "kap_ki": 836
+        },
+        {
+          "nap": "2015-04-13",
+          "valtozas": -13,
+          "be": 0,
+          "ki": 13,
+          "kap_be": 473,
+          "kap_ki": 836
+        },
+        {
+          "nap": "2015-04-14",
+          "valtozas": -13,
+          "be": 0,
+          "ki": 13,
+          "kap_be": 473,
+          "kap_ki": 836
+        },
+        {
+          "nap": "2015-04-15",
+          "valtozas": -13,
+          "be": 0,
+          "ki": 13,
+          "kap_be": 473,
+          "kap_ki": 836
+        },
+        {
+          "nap": "2015-04-16",
+          "valtozas": -13,
+          "be": 0,
+          "ki": 13,
+          "kap_be": 473,
+          "kap_ki": 836
+        },
+        {
+          "nap": "2015-04-17",
+          "valtozas": -14,
+          "be": 0,
+          "ki": 13,
           "kap_be": 473,
           "kap_ki": 836
         }
@@ -992,6 +1060,74 @@
     },
     {
       "sorozat": "HGS",
+      "tol": "2015-04-11",
+      "ig": "2015-04-17",
+      "szabaly": [
+        "ismetlodo"
+      ],
+      "eszlelve": "2026-12-30",
+      "kezi": null,
+      "napok": [
+        {
+          "nap": "2015-04-11",
+          "valtozas": -13,
+          "be": 0,
+          "ki": 13,
+          "kap_be": 339,
+          "kap_ki": 569
+        },
+        {
+          "nap": "2015-04-12",
+          "valtozas": -13,
+          "be": 0,
+          "ki": 13,
+          "kap_be": 339,
+          "kap_ki": 569
+        },
+        {
+          "nap": "2015-04-13",
+          "valtozas": -13,
+          "be": 0,
+          "ki": 13,
+          "kap_be": 339,
+          "kap_ki": 569
+        },
+        {
+          "nap": "2015-04-14",
+          "valtozas": -13,
+          "be": 0,
+          "ki": 13,
+          "kap_be": 339,
+          "kap_ki": 569
+        },
+        {
+          "nap": "2015-04-15",
+          "valtozas": -13,
+          "be": 0,
+          "ki": 13,
+          "kap_be": 339,
+          "kap_ki": 569
+        },
+        {
+          "nap": "2015-04-16",
+          "valtozas": -13,
+          "be": 0,
+          "ki": 13,
+          "kap_be": 339,
+          "kap_ki": 569
+        },
+        {
+          "nap": "2015-04-17",
+          "valtozas": -13,
+          "be": 0,
+          "ki": 13,
+          "kap_be": 339,
+          "kap_ki": 569
+        }
+      ]
+    },
+    {
+      "sorozat": "HGS",
       "tol": "2020-04-01",
       "ig": "2020-04-01",
       "szabaly": [
@@ -1232,7 +1368,8 @@
       "tol": "2026-12-12",
       "ig": "2026-12-28",
       "szabaly": [
-        "becsult"
+        "becsult",
+        "ismetlodo"
       ],
       "eszlelve": "2026-12-22",
       "kezi": null,
@@ -1457,6 +1594,66 @@
     },
     {
       "sorozat": "HEXUM",
+      "tol": "2017-09-23",
+      "ig": "2017-09-28",
+      "szabaly": [
+        "ismetlodo"
+      ],
+      "eszlelve": "2026-12-30",
+      "kezi": null,
+      "napok": [
+        {
+          "nap": "2017-09-23",
+          "valtozas": 55,
+          "be": 56,
+          "ki": 0,
+          "kap_be": 134,
+          "kap_ki": 267
+        },
+        {
+          "nap": "2017-09-24",
+          "valtozas": 55,
+          "be": 56,
+          "ki": 0,
+          "kap_be": 134,
+          "kap_ki": 267
+        },
+        {
+          "nap": "2017-09-25",
+          "valtozas": 55,
+          "be": 56,
+          "ki": 0,
+          "kap_be": 134,
+          "kap_ki": 267
+        },
+        {
+          "nap": "2017-09-26",
+          "valtozas": 55,
+          "be": 56,
+          "ki": 0,
+          "kap_be": 134,
+          "kap_ki": 267
+        },
+        {
+          "nap": "2017-09-27",
+          "valtozas": 55,
+          "be": 56,
+          "ki": 0,
+          "kap_be": 134,
+          "kap_ki": 267
+        },
+        {
+          "nap": "2017-09-28",
+          "valtozas": 55,
+          "be": 56,
+          "ki": 0,
+          "kap_be": 134,
+          "kap_ki": 267
+        }
+      ]
+    },
+    {
+      "sorozat": "HEXUM",
       "tol": "2019-04-14",
       "ig": "2019-04-15",
       "szabaly": [
@@ -1490,7 +1687,8 @@
       "ig": "2020-01-28",
       "szabaly": [
         "merleg",
-        "becsult"
+        "becsult",
+        "ismetlodo"
       ],
       "eszlelve": "2026-12-22",
       "kezi": null,
@@ -1763,6 +1961,66 @@
     },
     {
       "sorozat": "HEXUM",
+      "tol": "2022-04-19",
+      "ig": "2022-04-24",
+      "szabaly": [
+        "ismetlodo"
+      ],
+      "eszlelve": "2026-12-30",
+      "kezi": null,
+      "napok": [
+        {
+          "nap": "2022-04-19",
+          "valtozas": -1,
+          "be": 0,
+          "ki": 1,
+          "kap_be": 134,
+          "kap_ki": 264
+        },
+        {
+          "nap": "2022-04-20",
+          "valtozas": -1,
+          "be": 0,
+          "ki": 1,
+          "kap_be": 134,
+          "kap_ki": 264
+        },
+        {
+          "nap": "2022-04-21",
+          "valtozas": -1,
+          "be": 0,
+          "ki": 1,
+          "kap_be": 134,
+          "kap_ki": 264
+        },
+        {
+          "nap": "2022-04-22",
+          "valtozas": -1,
+          "be": 0,
+          "ki": 1,
+          "kap_be": 134,
+          "kap_ki": 264
+        },
+        {
+          "nap": "2022-04-23",
+          "valtozas": -1,
+          "be": 0,
+          "ki": 1,
+          "kap_be": 134,
+          "kap_ki": 264
+        },
+        {
+          "nap": "2022-04-24",
+          "valtozas": -1,
+          "be": 0,
+          "ki": 1,
+          "kap_be": 134,
+          "kap_ki": 264
+        }
+      ]
+    },
+    {
+      "sorozat": "HEXUM",
       "tol": "2022-10-12",
       "ig": "2022-10-12",
       "szabaly": [
@@ -1775,6 +2033,330 @@
           "nap": "2022-10-12",
           "valtozas": 65,
           "be": 65,
+          "ki": 0,
+          "kap_be": 134,
+          "kap_ki": 264
+        }
+      ]
+    },
+    {
+      "sorozat": "HEXUM",
+      "tol": "2022-11-15",
+      "ig": "2022-11-27",
+      "szabaly": [
+        "ismetlodo"
+      ],
+      "eszlelve": "2026-12-30",
+      "kezi": null,
+      "napok": [
+        {
+          "nap": "2022-11-15",
+          "valtozas": -1,
+          "be": 0,
+          "ki": 1,
+          "kap_be": 134,
+          "kap_ki": 264
+        },
+        {
+          "nap": "2022-11-16",
+          "valtozas": -1,
+          "be": 0,
+          "ki": 1,
+          "kap_be": 134,
+          "kap_ki": 264
+        },
+        {
+          "nap": "2022-11-17",
+          "valtozas": -1,
+          "be": 0,
+          "ki": 1,
+          "kap_be": 134,
+          "kap_ki": 264
+        },
+        {
+          "nap": "2022-11-18",
+          "valtozas": -1,
+          "be": 0,
+          "ki": 1,
+          "kap_be": 134,
+          "kap_ki": 264
+        },
+        {
+          "nap": "2022-11-19",
+          "valtozas": -1,
+          "be": 0,
+          "ki": 1,
+          "kap_be": 134,
+          "kap_ki": 264
+        },
+        {
+          "nap": "2022-11-20",
+          "valtozas": -1,
+          "be": 0,
+          "ki": 1,
+          "kap_be": 134,
+          "kap_ki": 264
+        },
+        {
+          "nap": "2022-11-21",
+          "valtozas": -1,
+          "be": 0,
+          "ki": 1,
+          "kap_be": 134,
+          "kap_ki": 264
+        },
+        {
+          "nap": "2022-11-22",
+          "valtozas": -1,
+          "be": 0,
+          "ki": 1,
+          "kap_be": 134,
+          "kap_ki": 264
+        },
+        {
+          "nap": "2022-11-23",
+          "valtozas": -1,
+          "be": 0,
+          "ki": 1,
+          "kap_be": 134,
+          "kap_ki": 264
+        },
+        {
+          "nap": "2022-11-24",
+          "valtozas": -1,
+          "be": 0,
+          "ki": 1,
+          "kap_be": 134,
+          "kap_ki": 264
+        },
+        {
+          "nap": "2022-11-25",
+          "valtozas": -1,
+          "be": 0,
+          "ki": 1,
+          "kap_be": 134,
+          "kap_ki": 264
+        },
+        {
+          "nap": "2022-11-26",
+          "valtozas": -1,
+          "be": 0,
+          "ki": 1,
+          "kap_be": 134,
+          "kap_ki": 264
+        },
+        {
+          "nap": "2022-11-27",
+          "valtozas": -1,
+          "be": 0,
+          "ki": 1,
+          "kap_be": 134,
+          "kap_ki": 264
+        }
+      ]
+    },
+    {
+      "sorozat": "HEXUM",
+      "tol": "2022-12-04",
+      "ig": "2022-12-08",
+      "szabaly": [
+        "ismetlodo"
+      ],
+      "eszlelve": "2026-12-30",
+      "kezi": null,
+      "napok": [
+        {
+          "nap": "2022-12-04",
+          "valtozas": -1,
+          "be": 0,
+          "ki": 1,
+          "kap_be": 134,
+          "kap_ki": 264
+        },
+        {
+          "nap": "2022-12-05",
+          "valtozas": -1,
+          "be": 0,
+          "ki": 1,
+          "kap_be": 134,
+          "kap_ki": 264
+        },
+        {
+          "nap": "2022-12-06",
+          "valtozas": -1,
+          "be": 0,
+          "ki": 1,
+          "kap_be": 134,
+          "kap_ki": 264
+        },
+        {
+          "nap": "2022-12-07",
+          "valtozas": -1,
+          "be": 0,
+          "ki": 1,
+          "kap_be": 134,
+          "kap_ki": 264
+        },
+        {
+          "nap": "2022-12-08",
+          "valtozas": -1,
+          "be": 0,
+          "ki": 1,
+          "kap_be": 134,
+          "kap_ki": 264
+        }
+      ]
+    },
+    {
+      "sorozat": "HEXUM",
+      "tol": "2023-03-18",
+      "ig": "2023-03-22",
+      "szabaly": [
+        "ismetlodo"
+      ],
+      "eszlelve": "2026-12-30",
+      "kezi": null,
+      "napok": [
+        {
+          "nap": "2023-03-18",
+          "valtozas": -5,
+          "be": 0,
+          "ki": 5,
+          "kap_be": 134,
+          "kap_ki": 264
+        },
+        {
+          "nap": "2023-03-19",
+          "valtozas": -5,
+          "be": 0,
+          "ki": 5,
+          "kap_be": 134,
+          "kap_ki": 264
+        },
+        {
+          "nap": "2023-03-20",
+          "valtozas": -5,
+          "be": 0,
+          "ki": 5,
+          "kap_be": 134,
+          "kap_ki": 264
+        },
+        {
+          "nap": "2023-03-21",
+          "valtozas": -5,
+          "be": 0,
+          "ki": 5,
+          "kap_be": 134,
+          "kap_ki": 264
+        },
+        {
+          "nap": "2023-03-22",
+          "valtozas": -5,
+          "be": 0,
+          "ki": 5,
+          "kap_be": 134,
+          "kap_ki": 264
+        }
+      ]
+    },
+    {
+      "sorozat": "HEXUM",
+      "tol": "2023-04-20",
+      "ig": "2023-04-24",
+      "szabaly": [
+        "ismetlodo"
+      ],
+      "eszlelve": "2026-12-30",
+      "kezi": null,
+      "napok": [
+        {
+          "nap": "2023-04-20",
+          "valtozas": 2,
+          "be": 2,
+          "ki": 0,
+          "kap_be": 134,
+          "kap_ki": 264
+        },
+        {
+          "nap": "2023-04-21",
+          "valtozas": 2,
+          "be": 2,
+          "ki": 0,
+          "kap_be": 134,
+          "kap_ki": 264
+        },
+        {
+          "nap": "2023-04-22",
+          "valtozas": 2,
+          "be": 2,
+          "ki": 0,
+          "kap_be": 134,
+          "kap_ki": 264
+        },
+        {
+          "nap": "2023-04-23",
+          "valtozas": 2,
+          "be": 2,
+          "ki": 0,
+          "kap_be": 134,
+          "kap_ki": 264
+        },
+        {
+          "nap": "2023-04-24",
+          "valtozas": 2,
+          "be": 2,
+          "ki": 0,
+          "kap_be": 134,
+          "kap_ki": 264
+        }
+      ]
+    },
+    {
+      "sorozat": "HEXUM",
+      "tol": "2023-08-16",
+      "ig": "2023-08-20",
+      "szabaly": [
+        "ismetlodo"
+      ],
+      "eszlelve": "2026-12-30",
+      "kezi": null,
+      "napok": [
+        {
+          "nap": "2023-08-16",
+          "valtozas": 12,
+          "be": 12,
+          "ki": 0,
+          "kap_be": 134,
+          "kap_ki": 264
+        },
+        {
+          "nap": "2023-08-17",
+          "valtozas": 13,
+          "be": 12,
+          "ki": 0,
+          "kap_be": 134,
+          "kap_ki": 264
+        },
+        {
+          "nap": "2023-08-18",
+          "valtozas": 12,
+          "be": 12,
+          "ki": 0,
+          "kap_be": 134,
+          "kap_ki": 264
+        },
+        {
+          "nap": "2023-08-19",
+          "valtozas": 12,
+          "be": 12,
+          "ki": 0,
+          "kap_be": 134,
+          "kap_ki": 264
+        },
+        {
+          "nap": "2023-08-20",
+          "valtozas": 12,
+          "be": 12,
           "ki": 0,
           "kap_be": 134,
           "kap_ki": 264
@@ -1796,6 +2378,98 @@
           "valtozas": 0,
           "be": 0,
           "ki": 0,
+          "kap_be": 134,
+          "kap_ki": 264
+        }
+      ]
+    },
+    {
+      "sorozat": "HEXUM",
+      "tol": "2023-12-22",
+      "ig": "2023-12-31",
+      "szabaly": [
+        "ismetlodo"
+      ],
+      "eszlelve": "2026-12-30",
+      "kezi": null,
+      "napok": [
+        {
+          "nap": "2023-12-22",
+          "valtozas": -1,
+          "be": 0,
+          "ki": 1,
+          "kap_be": 134,
+          "kap_ki": 264
+        },
+        {
+          "nap": "2023-12-23",
+          "valtozas": -1,
+          "be": 0,
+          "ki": 1,
+          "kap_be": 134,
+          "kap_ki": 264
+        },
+        {
+          "nap": "2023-12-24",
+          "valtozas": -1,
+          "be": 0,
+          "ki": 1,
+          "kap_be": 134,
+          "kap_ki": 264
+        },
+        {
+          "nap": "2023-12-25",
+          "valtozas": -1,
+          "be": 0,
+          "ki": 1,
+          "kap_be": 134,
+          "kap_ki": 264
+        },
+        {
+          "nap": "2023-12-26",
+          "valtozas": -1,
+          "be": 0,
+          "ki": 1,
+          "kap_be": 134,
+          "kap_ki": 264
+        },
+        {
+          "nap": "2023-12-27",
+          "valtozas": -1,
+          "be": 0,
+          "ki": 1,
+          "kap_be": 134,
+          "kap_ki": 264
+        },
+        {
+          "nap": "2023-12-28",
+          "valtozas": -1,
+          "be": 0,
+          "ki": 1,
+          "kap_be": 134,
+          "kap_ki": 264
+        },
+        {
+          "nap": "2023-12-29",
+          "valtozas": -1,
+          "be": 0,
+          "ki": 1,
+          "kap_be": 134,
+          "kap_ki": 264
+        },
+        {
+          "nap": "2023-12-30",
+          "valtozas": -1,
+          "be": 0,
+          "ki": 1,
+          "kap_be": 134,
+          "kap_ki": 264
+        },
+        {
+          "nap": "2023-12-31",
+          "valtozas": -1,
+          "be": 0,
+          "ki": 1,
           "kap_be": 134,
           "kap_ki": 264
         }
@@ -1904,6 +2578,114 @@
           "nap": "2024-05-26",
           "valtozas": 335,
           "be": 0,
+          "ki": 0,
+          "kap_be": 134,
+          "kap_ki": 264
+        }
+      ]
+    },
+    {
+      "sorozat": "HEXUM",
+      "tol": "2024-07-17",
+      "ig": "2024-07-28",
+      "szabaly": [
+        "ismetlodo"
+      ],
+      "eszlelve": "2026-12-30",
+      "kezi": null,
+      "napok": [
+        {
+          "nap": "2024-07-17",
+          "valtozas": 7,
+          "be": 7,
+          "ki": 0,
+          "kap_be": 134,
+          "kap_ki": 264
+        },
+        {
+          "nap": "2024-07-18",
+          "valtozas": 7,
+          "be": 7,
+          "ki": 0,
+          "kap_be": 134,
+          "kap_ki": 264
+        },
+        {
+          "nap": "2024-07-19",
+          "valtozas": 7,
+          "be": 7,
+          "ki": 0,
+          "kap_be": 134,
+          "kap_ki": 264
+        },
+        {
+          "nap": "2024-07-20",
+          "valtozas": 7,
+          "be": 7,
+          "ki": 0,
+          "kap_be": 134,
+          "kap_ki": 264
+        },
+        {
+          "nap": "2024-07-21",
+          "valtozas": 7,
+          "be": 7,
+          "ki": 0,
+          "kap_be": 134,
+          "kap_ki": 264
+        },
+        {
+          "nap": "2024-07-22",
+          "valtozas": 8,
+          "be": 7,
+          "ki": 0,
+          "kap_be": 134,
+          "kap_ki": 264
+        },
+        {
+          "nap": "2024-07-23",
+          "valtozas": 7,
+          "be": 7,
+          "ki": 0,
+          "kap_be": 134,
+          "kap_ki": 264
+        },
+        {
+          "nap": "2024-07-24",
+          "valtozas": 7,
+          "be": 7,
+          "ki": 0,
+          "kap_be": 134,
+          "kap_ki": 264
+        },
+        {
+          "nap": "2024-07-25",
+          "valtozas": 7,
+          "be": 7,
+          "ki": 0,
+          "kap_be": 134,
+          "kap_ki": 264
+        },
+        {
+          "nap": "2024-07-26",
+          "valtozas": 7,
+          "be": 7,
+          "ki": 0,
+          "kap_be": 134,
+          "kap_ki": 264
+        },
+        {
+          "nap": "2024-07-27",
+          "valtozas": 7,
+          "be": 7,
+          "ki": 0,
+          "kap_be": 134,
+          "kap_ki": 264
+        },
+        {
+          "nap": "2024-07-28",
+          "valtozas": 8,
+          "be": 7,
           "ki": 0,
           "kap_be": 134,
           "kap_ki": 264
